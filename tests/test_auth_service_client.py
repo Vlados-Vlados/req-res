@@ -70,7 +70,7 @@ class TestLogin:
 
 
     @pytest.mark.negative
-    def test_login_incorrect_password(self, logopass_body_with_incorrect_password):
+    def test_login_invalid_password(self, logopass_body_with_incorrect_password):
         r = login(logopass_body_with_incorrect_password[0])
 
         assert r.status_code == 400
@@ -94,7 +94,7 @@ class TestRegister:
         assert r.json()["error"] == logopass_body_without_email[1]
 
     @pytest.mark.negative
-    def test_register_incorrect_password(self, logopass_body_with_incorrect_password):
+    def test_register_invalid_password(self, logopass_body_with_incorrect_password):
         r = register(logopass_body_with_incorrect_password[0])
 
         assert r.status_code == 400
