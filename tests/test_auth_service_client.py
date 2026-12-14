@@ -35,8 +35,10 @@ class TestSession:
         finally:
             if not user_id:
                 re = session.get(f"{BASE_URL}/api/app-users", timeout=5)
-                user_id = re.json()["data"][0]["id"]
-            session.delete(f"{BASE_URL}/api/app-users/{user_id}", timeout=5)
+                if re.status_code == 200:
+                    user_id = re.json()["data"][0]["id"] #если
+
+            if user_id: session.delete(f"{BASE_URL}/api/app-users/{user_id}", timeout=5)
 
     @pytest.mark.negative
     def test_session_incorrect_api_key(self):
